@@ -2,7 +2,7 @@ stages:
   - test
   - release
   - deploy
-  
+
 ## Cache composer packages between all jobs and all branches
 ## of this project...
 cache:
@@ -33,7 +33,6 @@ include:
       url: $DEPLOY_HOOK
 
 
-# Test with PHP7.4
 test:php83:
   image: cylab/php:8.3
   stage: test
@@ -52,3 +51,13 @@ test:php83:
     - build/
     expire_in: 1 month
 
+test:composer-audit:
+  image: cylab/php:8.3
+  script:
+    - composer audit --locked
+
+test:npm-audit:
+  stage: test
+  image: node:22-alpine
+  script:
+    - npm audit
