@@ -2,7 +2,6 @@
 
 namespace App;
 
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -20,10 +19,5 @@ class QuestionFile extends Model
     public function basename() : string
     {
         return basename($this->filename);
-    }
-    
-    public function url() : string
-    {
-        return Storage::url($this->filename);
     }
 }

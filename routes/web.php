@@ -60,6 +60,22 @@ Route::get('challenges/{challenge}/scoreboard', function (Challenge $challenge) 
     return view('challenge.scoreboard', ['challenge' => $challenge]);
 })->name('scoreboard');
 
+// Download files attached to a question
+Route::get('questions/{question}/files/{file}', function (
+    App\Question $question,
+    App\QuestionFile $file
+) {
+    abort_unless($file->question_id === $question->id, 404);
+
+    if (! Storage::disk('public')->exists($file->filename)) {
+        abort(404);
+    }
+
+    return response()
+        ->file(Storage::disk('public')->path($file->filename))
+        ->setContentDisposition('attachment');
+})->name('question-file');
+
 // Must be authenticated
 Route::get('challenges/{challenge}/join', 'UserChallengeController@join');
 Route::post('challenges/{challenge}/join', 'UserChallengeController@storeJoin');

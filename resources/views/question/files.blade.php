@@ -4,7 +4,7 @@
     @foreach ($question->files as $file)
     <tr>
         <td>
-            <a href="{{ $file->url() }}" target="_blank">
+            <a href="{{ route('question-file', ['question' => $question, 'file' => $file]) }}">
                 {{ $file->basename() }}
             </a>
         </td>

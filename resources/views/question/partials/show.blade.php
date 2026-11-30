@@ -16,7 +16,9 @@
 <ul>
     @foreach ($question->files as $file)
     <li>
-        <a href="{{ $file->url() }}" target="_blank">{{ $file->basename() }}</a>
+        <a href="{{ route('question-file', ['question' => $question, 'file' => $file]) }}">
+            {{ $file->basename() }}
+        </a>
     </li>
     @endforeach
 </ul>
