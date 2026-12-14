@@ -38,13 +38,16 @@ class TcpdfTest extends TestCase
 
 
         // set font and write some text...
-        $pdf->SetFont('times', 'B', 20);
+        $pdf->SetFont('dejavusans', 'B', 20);
         $txt = "Some text...";
         $pdf->Write(0, $txt, '', 0, 'L', true, 0, false, false, 0);
 
         // ---------------------------------------------------------
         //Close and output PDF document
         $pdf->Output('/tmp/basic.pdf', 'F');
+
+        $this->assertFileExists('/tmp/basic.pdf');
+        $this->assertStringStartsWith('%PDF', file_get_contents('/tmp/basic.pdf', false, null, 0, 1024));
     }
 
 
@@ -60,5 +63,8 @@ class TcpdfTest extends TestCase
             'https://ctf.cylab.be/certificate/12345'
         );
         $c->save('/tmp/certificate.pdf');
+
+        $this->assertFileExists('/tmp/certificate.pdf');
+        $this->assertStringStartsWith('%PDF', file_get_contents('/tmp/certificate.pdf', false, null, 0, 1024));
     }
 }

@@ -14,7 +14,7 @@
         "laravel/framework": "^12.0",
         "laravel/tinker": "^2.8",
         "laravel/ui": "^4.0",
-        "tecnickcom/tcpdf": "^6.3"
+        "tecnickcom/tcpdf": "^7.0"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.9",
@@ -45,7 +45,8 @@
             "database/factories"
         ],
         "files" : [
-            "app/helpers.php"
+            "app/helpers.php",
+            "app/tcpdf.php"
         ]
     },
     "autoload-dev": {
